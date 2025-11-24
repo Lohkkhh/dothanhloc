@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canh Tác Bền Vững</title>
+<style>
+/* ===== Global ===== */
+body{font-family:Arial,sans-serif;margin:0;padding:0;line-height:1.6;color:#333;background:#f9f9f9;transition:0.3s;}
+body.dark-mode{background:#1f1f1f;color:#f4f4f4;}
+a{color:#38b2ac;text-decoration:none;}
+a:hover{text-decoration:underline;}
+h2,h3{margin:0 0 15px;}
+
+/* ===== Header / Navbar ===== */
+header{background:#285e61;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+header h1{font-size:1.5em;margin:0;}
+nav a{margin-left:20px;color:#fff;margin-top:5px;}
+nav a:hover{color:#a8e5e5;}
+.dark-toggle{cursor:pointer;padding:5px 10px;border:1px solid #fff;border-radius:6px;margin-top:5px;}
+
+/* ===== Section Titles ===== */
+section{padding:50px 20px;}
+section h2{text-align:center;font-size:2em;margin-bottom:40px;color:#285e61;}
+body.dark-mode section h2{color:#38b2ac;}
+
+/* ===== Tra cứu kỹ thuật ===== */
+#search{padding:50px 20px;background:#e0f7f7;text-align:center;}
+body.dark-mode #search{background:#285e61;color:#f4f4f4;}
+#search h2{color:#285e61;margin-bottom:20px;}
+body.dark-mode #search h2{color:#38b2ac;}
+#search input{width:60%;padding:10px;border-radius:6px;border:1px solid #ccc;margin-right:10px;}
+body.dark-mode #search input{background:#1f1f1f;border:1px solid #555;color:#f4f4f4;}
+#search button{padding:10px 20px;border:none;border-radius:6px;background:#38b2ac;color:#fff;cursor:pointer;}
+#search button:hover{background:#2c7a7b;}
+#searchResults{margin-top:20px;text-align:left;max-width:700px;margin-left:auto;margin-right:auto;}
+
+/* ===== Danh mục ===== */
+.categories-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:25px;}
+.category-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:transform 0.3s,box-shadow 0.3s;text-align:center;}
+.category-card:hover{transform:translateY(-6px);box-shadow:0 8px 25px rgba(0,0,0,0.2);}
+.category-card img{width:100%;height:150px;object-fit:cover;}
+.category-card h3{margin:10px 0 5px;color:#285e61;}
+.category-card p{font-size:0.95em;color:#555;height:70px;overflow:hidden;text-overflow:ellipsis;}
+body.dark-mode .category-card{background:#2c2c2c;color:#f4f4f4;}
+body.dark-mode .category-card h3{color:#38b2ac;}
+body.dark-mode .category-card p{color:#ddd;}
+
+/* ===== Mẹo kỹ thuật ===== */
+.tips-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:25px;}
+.tips-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:transform 0.3s,box-shadow 0.3s;padding:15px;}
+.tips-card:hover{transform:translateY(-6px);box-shadow:0 8px 25px rgba(0,0,0,0.2);}
+.tips-card h3{color:#285e61;margin-bottom:10px;}
+.tips-card p{color:#555;font-size:0.9em;}
+body.dark-mode .tips-card{background:#2c2c2c;color:#f4f4f4;}
+body.dark-mode .tips-card h3{color:#38b2ac;}
+body.dark-mode .tips-card p{color:#ddd;}
+
+/* ===== Tin tức ===== */
+.news-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:25px;}
+.news-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:transform 0.3s,box-shadow 0.3s;text-align:center;}
+.news-card:hover{transform:translateY(-8px);box-shadow:0 8px 25px rgba(0,0,0,0.2);}
+.news-card img{width:100%;height:200px;object-fit:cover;}
+.news-card h3{font-size:1.2em;margin:10px 0;color:#285e61;}
+.news-card p{font-size:0.95em;color:#555;height:70px;overflow:hidden;}
+body.dark-mode .news-card{background:#2c2c2c;color:#f4f4f4;}
+body.dark-mode .news-card h3{color:#38b2ac;}
+body.dark-mode .news-card p{color:#ddd;}
+
+/* ===== Video thực tế ===== */
+.video-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:25px;}
+.video-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:transform 0.3s,box-shadow 0.3s;text-align:center;}
+.video-card:hover{transform:translateY(-6px);box-shadow:0 8px 25px rgba(0,0,0,0.2);}
+.video-card iframe{width:100%;height:200px;}
+.video-card h3{margin:10px 0;color:#285e61;font-size:1.1em;}
+body.dark-mode .video-card{background:#2c2c2c;color:#f4f4f4;}
+body.dark-mode .video-card h3{color:#38b2ac;}
+
+/* ===== Tài nguyên ===== */
+.resources-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:25px;}
+.resource-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:transform 0.3s,box-shadow 0.3s;text-align:center;padding:10px;}
+.resource-card:hover{transform:translateY(-6px);box-shadow:0 8px 25px rgba(0,0,0,0.2);}
+.resource-card img{width:100%;height:150px;object-fit:cover;}
+.resource-card h3{margin:10px 0 5px;color:#285e61;}
+.resource-card p{font-size:0.9em;color:#555;height:70px;overflow:hidden;}
+body.dark-mode .resource-card{background:#2c2c2c;color:#f4f4f4;}
+body.dark-mode .resource-card h3{color:#38b2ac;}
+body.dark-mode .resource-card p{color:#ddd;}
+.resource-card a{display:inline-block;margin-top:5px;color:#38b2ac;font-weight:bold;text-decoration:none;}
+
+/* ===== Công cụ BPN ===== */
+#bpn-calculator .container{max-width:600px;margin:0 auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+body.dark-mode #bpn-calculator .container{background:#2c2c2c;color:#f4f4f4;}
+#bpn-calculator label{display:block;margin:15px 0 5px;}
+#bpn-calculator input, #bpn-calculator select{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;}
+body.dark-mode #bpn-calculator input, body.dark-mode #bpn-calculator select{background:#1f1f1f;border:1px solid #555;color:#f4f4f4;}
+#bpn-calculator button{margin-top:20px;padding:10px 20px;border:none;border-radius:6px;background:#38b2ac;color:#fff;font-size:1em;cursor:pointer;}
+#bpn-calculator button:hover{background:#2c7a7b;}
+#bpn-calculator .result{margin-top:20px;padding:15px;background:#e0f7f7;border-radius:8px;}
+body.dark-mode #bpn-calculator .result{background:#285e61;color:#f4f4f4;}
+
+/* ===== Diễn đàn cộng đồng ===== */
+#forum{padding:50px 20px;background:#f0f8f8;}
+body.dark-mode #forum{background:#1f2c2c;color:#f4f4f4;}
+.forum-container{display:flex;flex-direction:column;gap:20px;margin-bottom:30px;}
+.forum-post{background:#fff;padding:15px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+body.dark-mode .forum-post{background:#2c2c2c;color:#f4f4f4;}
+.forum-post h3{margin-bottom:8px;color:#285e61;}
+body.dark-mode .forum-post h3{color:#38b2ac;}
+.forum-form input{width:70%;padding:10px;margin-right:10px;border-radius:6px;border:1px solid #ccc;}
+body.dark-mode .forum-form input{background:#1f1f1f;border:1px solid #555;color:#f4f4f4;}
+.forum-form button{padding:10px 20px;border:none;border-radius:6px;background:#38b2ac;color:#fff;cursor:pointer;}
+.forum-form button:hover{background:#2c7a7b;}
+
+/* ===== Liên hệ ===== */
+#contact{padding:50px 20px;background:#e0f7f7;}
+body.dark-mode #contact{background:#285e61;color:#f4f4f4;}
+.contact-container{max-width:600px;margin:0 auto;}
+.contact-container form{display:flex;flex-direction:column;gap:15px;}
+.contact-container input, .contact-container textarea{padding:10px;border-radius:6px;border:1px solid #ccc;}
+body.dark-mode .contact-container input, body.dark-mode .contact-container textarea{background:#1f1f1f;border:1px solid #555;color:#f4f4f4;}
+.contact-container button{padding:12px 20px;border:none;border-radius:6px;background:#38b2ac;color:#fff;font-size:1em;cursor:pointer;}
+.contact-container button:hover{background:#2c7a7b;}
+
+/* ===== Footer ===== */
+footer{background:#285e61;color:#f4f4f4;padding:40px 20px 20px;}
+.footer-container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;}
+.footer-about,.footer-links,.footer-contact{flex:1 1 250px;}
+.footer-container h3{margin-bottom:15px;color:#38b2ac;}
+.footer-container p,.footer-container li{font-size:0.9em;line-height:1.6;}
+.footer-links ul{list-style:none;padding:0;}
+.footer-links ul li a{color:#f4f4f4;text-decoration:none;}
+.footer-links ul li a:hover{color:#38b2ac;text-decoration:underline;}
+.footer-contact .social a{margin-right:10px;}
+.footer-contact .social img{width:24px;height:24px;}
+.footer-bottom{text-align:center;margin-top:30px;font-size:0.85em;color:#ccc;}
+body.dark-mode footer{background:#1f1f1f;color:#f4f4f4;}
+body.dark-mode .footer-container h3{color:#38b2ac;}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .footer-container{flex-direction:column;gap:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Tra cứu kỹ thuật ===== -->
+<section id="search">
+  <div class="search-container">
+    <h2>Tra cứu kỹ thuật canh tác</h2>
+    <input type="text" id="searchInput" placeholder="Nhập tên cây hoặc kỹ thuật...">
+    <button onclick="searchTips()">Tìm kiếm</button>
+    <div id="searchResults"></div>
+  </div>
+</section>
+
+<!-- ===== Header ===== -->
+<header>
+  <h1>Canh Tác Bền Vững</h1>
+  <nav>
+    <a href="#categories">Danh mục</a>
+    <a href="#tips">Mẹo kỹ thuật</a>
+    <a href="#news">Tin tức</a>
+    <a href="#videos">Video</a>
+    <a href="#resources">Tài nguyên</a>
+    <a href="#bpn-calculator">Công cụ BPN</a>
+    <a href="#forum">Diễn đàn</a>
+    <a href="#contact">Liên hệ</a>
+    <span class="dark-toggle" onclick="toggleDark()">🌙</span>
+  </nav>
+</header>
+
+<!-- ===== Danh mục cây trồng ===== -->
+<section id="categories">
+<h2>Danh mục cây trồng</h2>
+<div class="categories-container">
+  <div class="category-card"><img src="https://media.istockphoto.com/id/516180836/vi/anh/c%C6%A1m-xanh-v%E1%BB%9Bi-b%E1%BA%A7u-tr%E1%BB%9Di-bu%E1%BB%95i-t%E1%BB%91i.jpg?s=2048x2048&w=is&k=20&c=sENz8eWsIixzEgUnmGyI9_pqlV-rX0axBBG6GubFd6E=" alt="Lúa"><h3>Lúa</h3><p>Kỹ thuật canh tác lúa bền vững, tăng năng suất và chất lượng.</p><a href="#">Xem chi tiết →</a></div>
+  <div class="category-card"><img src="https://cdn.pixabay.com/photo/2017/08/18/16/25/corn-2655525_1280.jpg" alt="Ngô"><h3>Ngô</h3><p>Chăm sóc và phòng trừ sâu bệnh, kỹ thuật tưới tiêu tiết kiệm.</p><a href="#">Xem chi tiết →</a></div>
+  <div class="category-card"><img src="https://inkythuatso.com/uploads/thumbnails/800/2023/03/1-hinh-anh-vuon-cay-ca-chua-inkythuatso-30-10-12-25.jpg" alt="Cà chua"><h3>Cà chua</h3><p>Kỹ thuật chăm sóc cà chua hữu cơ, tỉa cành và bón phân đúng cách.</p><a href="#">Xem chi tiết →</a></div>
+</div>
+</section>
+
+<!-- ===== Mẹo kỹ thuật ===== -->
+<section id="tips">
+  <h2>Mẹo kỹ thuật</h2>
+  <div class="tips-container" id="tipsContainer">
+    <div class="tips-card">
+      <h3>Tưới tiêu thông minh</h3>
+      <p>Sử dụng hệ thống tưới nhỏ giọt để tiết kiệm nước và tăng năng suất.</p>
+    </div>
+    <div class="tips-card">
+      <h3>Bón phân đúng cách</h3>
+      <p>Chia liều bón phân theo giai đoạn sinh trưởng của cây để đạt hiệu quả tối ưu.</p>
+    </div>
+    <div class="tips-card">
+      <h3>Chăm sóc lúa</h3>
+      <p>Kỹ thuật chăm sóc lúa bền vững, phòng trừ sâu bệnh.</p>
+    </div>
+    <div class="tips-card">
+      <h3>Trồng cà chua hữu cơ</h3>
+      <p>Kỹ thuật trồng cà chua hữu cơ, tỉa cành, bón phân đúng cách.</p>
+    </div>
+    <div class="tips-card">
+      <h3>Quản lý sâu bệnh</h3>
+      <p>Theo dõi sâu bệnh thường xuyên và sử dụng biện pháp sinh học để hạn chế thuốc hóa học.</p>
+    </div>
+    <div class="tips-card">
+      <h3>Bảo vệ đất</h3>
+      <p>Luân canh cây trồng để giữ độ phì nhiêu và hạn chế rửa trôi dinh dưỡng.</p>
+    </div>
+    <div class="tips-card">
+      <h3>Sử dụng phân hữu cơ</h3>
+      <p>Ưu tiên phân chuồng, phân xanh để cải tạo đất và tăng sức khỏe cây trồng.</p>
+    </div>
+    <div class="tips-card">
+      <h3>Trồng cây che phủ</h3>
+      <p>Trồng cây che phủ đất giúp chống xói mòn và duy trì độ ẩm.</p>
+    </div>
+    <div class="tips-card">
+      <h3>Tối ưu ánh sáng</h3>
+      <p>Sắp xếp cây trồng đúng khoảng cách để cây nhận đủ ánh sáng, tăng năng suất.</p>
+    </div>
+    <div class="tips-card">
+      <h3>Hạn chế sử dụng thuốc hóa học</h3>
+      <p>Ưu tiên các biện pháp sinh học và cơ học để bảo vệ môi trường.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:30px;">
+    <input type="text" id="tipsSearchInput" placeholder="Tìm mẹo kỹ thuật..." style="padding:10px;width:60%;border-radius:6px;border:1px solid #ccc;">
+    <button onclick="searchTips()" style="padding:10px 20px;border:none;border-radius:6px;background:#38b2ac;color:#fff;cursor:pointer;">Tìm kiếm</button>
+  </div>
+  <div id="tipsSearchResults" style="max-width:700px;margin:20px auto;"></div>
+</section>
+<!-- ===== Tin tức ===== -->
+<section id="news">
+<h2>Tin tức nổi bật</h2>
+<div class="news-container">
+  <div class="news-card"><img src="https://vaas.vn/sites/default/files/article/d6a1e933-fe3e-4550-bf56-d1fd1c960d6c.jpg" alt="Nghiên cứu lúa"><h3>Nghiên cứu mới về kỹ thuật nông nghiệp</h3><p>Ứng dụng công nghệ hiện đại giúp tăng năng suất cây trồng bền vững.</p><a href="#">Xem thêm →</a></div>
+  <div class="news-card"><img src="https://www.quanlynhanuoc.vn/wp-content/uploads/2022/08/5g-hua-hen-se-cach-mang-hoa-nganh-nong-nghiep-nhu-the-nao.jpg" alt="Công nghệ mới"><h3>Công nghệ mới trong canh tác</h3><p>Máy móc và phương pháp hiện đại giúp tiết kiệm thời gian và chi phí.</p><a href="#">Xem thêm →</a></div>
+</div>
+</section>
+
+<!-- ===== Video thực tế ===== -->
+<section id="videos">
+  <h2>Video thực tế</h2>
+  <div class="video-container">
+    
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/1S8Qd__ov_0" title="Video kỹ thuật lúa" frameborder="0" allowfullscreen></iframe>
+      <h3>Kỹ thuật chăm sóc lúa</h3>
+    </div>
+    
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/SyhdD98Frbg" title="Video trồng cà chua" frameborder="0" allowfullscreen></iframe>
+      <h3>Trồng cà chua hữu cơ</h3>
+    </div>
+    
+  </div>
+</section>
+
+
+<!-- ===== Tài nguyên ===== -->
+<section id="resources">
+<h2>Tài nguyên</h2>
+<div class="resources-container">
+  <div class="resource-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJkKDAruM4Eb6-MIL0MWWU1Eknx8J8FXjMhw&s" alt="PDF"><h3>Hướng dẫn canh tác bền vững</h3><p>Tải tài liệu PDF chi tiết về kỹ thuật trồng cây và quản lý đất.</p><a href="tailieu/canh_tac_ben_vung.pdf" download>Tải PDF →</a></div>
+  <div class="resource-card"><img src="https://agrimex.vn/watermark/product/570x600x1/upload/product/phan-bon-huu-co-khoang-cp2-5048.jpg" alt="PDF"><h3>Phân bón hữu cơ & BPN</h3><p>Tài liệu PDF hướng dẫn tính toán liều lượng phân bón BPN cho từng loại cây.</p><a href="tailieu/phan_bon_bpn.pdf" download>Tải PDF →</a></div>
+  <div class="resource-card"><img src="https://picsum.photos/300/200?random=103" alt="Tool"><h3>Công cụ tính BPN</h3><p>Nhập diện tích, loại cây và đất → tính lượng phân bón phù hợp.</p><a href="#bpn-calculator">Sử dụng công cụ →</a></div>
+</div>
+</section>
+
+<!-- ===== Công cụ BPN ===== -->
+<section id="bpn-calculator">
+<h2>Công cụ tính lượng phân BPN</h2>
+<div class="container">
+  <label for="crop">Loại cây</label>
+  <select id="crop">
+    <option value="lua">Lúa</option>
+    <option value="ngo">Ngô</option>
+    <option value="cachua">Cà chua</option>
+    <option value="caosu">Cao su</option>
+  </select>
+  <label for="area">Diện tích (m²)</label>
+  <input type="number" id="area" placeholder="Nhập diện tích">
+  <label for="soil">Loại đất</label>
+  <select id="soil">
+    <option value="datphan">Đất pha cát</option>
+    <option value="datmua">Đất mùn</option>
+  </select>
+  <button onclick="calculateBPN()">Tính lượng BPN</button>
+  <div class="result" id="result"></div>
+</div>
+</section>
+
+<!-- ===== Diễn đàn cộng đồng ===== -->
+<section id="forum">
+<h2>Diễn đàn cộng đồng</h2>
+<div class="forum-container">
+  <div class="forum-post">
+    <h3>Người dùng hỏi: Làm sao để bón phân cho lúa đúng cách?</h3>
+    <p><strong>Trả lời:</strong> Chia liều bón theo giai đoạn sinh trưởng, ưu tiên bón vào buổi sáng sớm hoặc chiều mát để cây hấp thụ tốt.</p>
+  </div>
+  <div class="forum-post">
+    <h3>Người dùng hỏi: Cà chua hữu cơ cần tưới bao nhiêu lần mỗi tuần?</h3>
+    <p><strong>Trả lời:</strong> Khoảng 2–3 lần/tuần, tùy thời tiết và loại đất.</p>
+  </div>
+</div>
+<div class="forum-form">
+  <h3>Đặt câu hỏi mới</h3>
+  <input type="text" id="newQuestion" placeholder="Nhập câu hỏi của bạn">
+  <button onclick="addQuestion()">Đăng câu hỏi</button>
+  <p id="forumMsg" style="margin-top:10px;color:green;"></p>
+</div>
+</section>
+
+<!-- ===== Liên hệ ===== -->
+<section id="contact">
+<h2>Liên hệ với chúng tôi</h2>
+<div class="contact-container">
+  <form id="contactForm">
+    <label for="name">Họ và tên</label>
+    <input type="text" id="name" placeholder="Nhập họ và tên" required>
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="Nhập email" required>
+    <label for="message">Nội dung</label>
+    <textarea id="message" placeholder="Nhập nội dung" rows="5" required></textarea>
+    <button type="submit">Gửi liên hệ</button>
+    <p id="contactMsg" style="margin-top:10px;color:green;"></p>
+  </form>
+</div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+<div class="footer-container">
+  <div class="footer-about">
+    <h3>Canh Tác Bền Vững</h3>
+    <p>Cổng thông tin tra cứu kỹ thuật canh tác bền vững, hỗ trợ nông dân và cộng đồng yêu thích nông nghiệp.</p>
+  </div>
+  <div class="footer-links">
+    <h3>Liên kết nhanh</h3>
+    <ul>
+      <li><a href="#search">Tra cứu kỹ thuật</a></li>
+      <li><a href="#categories">Cây trồng</a></li>
+      <li><a href="#news">Tin tức</a></li>
+      <li><a href="#tips">Mẹo kỹ thuật</a></li>
+      <li><a href="#resources">Danh mục tài nguyên</a></li>
+      <li><a href="#bpn-calculator">Công cụ BPN</a></li>
+      <li><a href="#contact">Liên hệ</a></li>
+    </ul>
+  </div>
+  <div class="footer-contact">
+    <h3>Liên hệ</h3>
+    <p>123 Đường Nông Nghiệp, Quận 1, TP.HCM</p>
+    <p>0123 456 789</p>
+    <p>info@canhtacbenvung.vn</p>
+    <div class="social">
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/24/733/733547.png" alt="Facebook"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/24/733/733558.png" alt="Instagram"></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/24/733/733561.png" alt="LinkedIn"></a>
+    </div>
+  </div>
+</div>
+<div class="footer-bottom"><p>© 2025 Canh Tác Bền Vững. All rights reserved.</p></div>
+</footer>
+
+<script>
+/* ===== Dark mode ===== */
+function toggleDark(){document.body.classList.toggle('dark-mode');}
+
+/* ===== Công cụ BPN ===== */
+function calculateBPN(){
+  const crop=document.getElementById('crop').value;
+  const area=parseFloat(document.getElementById('area').value);
+  const soil=document.getElementById('soil').value;
+  if(!area || area<=0){alert('Vui lòng nhập diện tích hợp lệ!'); return;}
+  let baseRate;
+  switch(crop){case 'lua': baseRate=0.1; break; case 'ngo': baseRate=0.08; break; case 'cachua': baseRate=0.12; break; case 'caosu': baseRate=0.15; break; default: baseRate=0.1;}
+  let soilFactor=(soil==='datphan')?0.9:1.1;
+  let totalBPN=(area*baseRate*soilFactor).toFixed(2);
+  document.getElementById('result').innerHTML=`Cần tổng cộng <strong>${totalBPN} kg</strong> phân BPN cho ${area} m² cây ${crop.toUpperCase()}.`;
+}
+
+/* ===== Tra cứu kỹ thuật ===== */
+const tipsDataFull = [
+  {title:"Tưới tiêu thông minh", content:"Sử dụng hệ thống tưới nhỏ giọt để tiết kiệm nước và tăng năng suất."},
+  {title:"Bón phân đúng cách", content:"Chia liều bón phân theo giai đoạn sinh trưởng của cây để đạt hiệu quả tối ưu."},
+  {title:"Chăm sóc lúa", content:"Kỹ thuật chăm sóc lúa bền vững, phòng trừ sâu bệnh."},
+  {title:"Trồng cà chua hữu cơ", content:"Kỹ thuật trồng cà chua hữu cơ, tỉa cành, bón phân đúng cách."},
+  {title:"Quản lý sâu bệnh", content:"Theo dõi sâu bệnh thường xuyên và sử dụng biện pháp sinh học để hạn chế thuốc hóa học."},
+  {title:"Bảo vệ đất", content:"Luân canh cây trồng để giữ độ phì nhiêu và hạn chế rửa trôi dinh dưỡng."},
+  {title:"Sử dụng phân hữu cơ", content:"Ưu tiên phân chuồng, phân xanh để cải tạo đất và tăng sức khỏe cây trồng."},
+  {title:"Trồng cây che phủ", content:"Trồng cây che phủ đất giúp chống xói mòn và duy trì độ ẩm."},
+  {title:"Tối ưu ánh sáng", content:"Sắp xếp cây trồng đúng khoảng cách để cây nhận đủ ánh sáng, tăng năng suất."},
+  {title:"Hạn chế sử dụng thuốc hóa học", content:"Ưu tiên các biện pháp sinh học và cơ học để bảo vệ môi trường."},
+];
+
+const tipsContainer = document.getElementById('tipsContainer');
+tipsDataFull.forEach(item=>{
+  const div = document.createElement("div");
+  div.className="tips-card";
+  div.innerHTML=`<h3>${item.title}</h3><p>${item.content}</p>`;
+  tipsContainer.appendChild(div);
+});
+
+function searchTips(){
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const resultsDiv = document.getElementById('searchResults');
+  resultsDiv.innerHTML="";
+  if(query===""){resultsDiv.innerHTML="<p>Vui lòng nhập từ khóa.</p>"; return;}
+  const results = tipsDataFull.filter(item => item.title.toLowerCase().includes(query) || item.content.toLowerCase().includes(query));
+  if(results.length===0){resultsDiv.innerHTML="<p>Không tìm thấy kết quả nào.</p>";}
+  else{
+    results.forEach(item=>{
+      const div = document.createElement("div");
+      div.style.border="1px solid #ccc";
+      div.style.borderRadius="6px";
+      div.style.padding="10px";
+      div.style.marginBottom="10px";
+      div.innerHTML=`<strong>${item.title}</strong><p>${item.content}</p>`;
+      resultsDiv.appendChild(div);
+    });
+  }
+}
+
+/* ===== Diễn đàn cộng đồng ===== */
+function addQuestion(){
+  const q = document.getElementById('newQuestion').value.trim();
+  if(!q){alert('Vui lòng nhập câu hỏi!'); return;}
+  const forumContainer = document.querySelector('.forum-container');
+  const div = document.createElement('div');
+  div.className='forum-post';
+  div.innerHTML=`<h3>Người dùng hỏi: ${q}</h3><p><strong>Trả lời:</strong> Chưa có câu trả lời.</p>`;
+  forumContainer.prepend(div);
+  document.getElementById('newQuestion').value='';
+  document.getElementById('forumMsg').innerText='Câu hỏi của bạn đã được đăng!';
+}
+
+/* ===== Form liên hệ ===== */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  if(!name || !email || !message){alert('Vui lòng điền đầy đủ thông tin!'); return;}
+  document.getElementById('contactMsg').innerText = "Cảm ơn bạn! Chúng tôi đã nhận được thông tin liên hệ.";
+  document.getElementById('contactForm').reset();
+});
+</script>
+
+</body>
+</html>
